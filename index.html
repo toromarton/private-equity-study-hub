@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Private Equity Exam Study Hub</title>
+<style>
+:root{--navy:#102746;--blue:#245b91;--red:#bd2028;--ink:#172536;--muted:#667589;--paper:#f4f6f9;--line:#dce3eb;--white:#fff;--green:#16794b;--amber:#a5650a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#102746,#1e4d7a);color:white;padding:28px max(22px,calc((100vw - 1180px)/2)) 24px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;font-weight:700}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:8px 0}
+header p{max-width:760px;color:#d9e5f1;margin:10px 0 0}
+.examstrip{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #ffffff42;background:#ffffff12;padding:7px 11px;border-radius:99px;font-size:12px}
+.shell{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}.stat,.panel,.card{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #12253a08}
+.stat{padding:14px 16px}.stat small{color:var(--muted);display:block;text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:700}.stat strong{font-size:24px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 14px;position:sticky;top:0;background:var(--paper);z-index:5}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#34465b;padding:10px 14px;border-radius:9px;font-weight:650;cursor:pointer}
+.tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.day-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}.day-tabs button{border:1px solid var(--line);background:#fff;color:#34465b;padding:10px 18px;border-radius:9px;font-weight:700}.day-tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}.day-plan-panel{display:none}.day-plan-panel.active{display:block}
+section{display:none}section.active{display:block}
+h2{font-size:25px;margin:10px 0 4px;color:var(--navy)}h3{margin:0 0 8px;color:var(--navy)}
+.lead{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{padding:18px;margin-bottom:14px}.panel p:last-child{margin-bottom:0}
+.kicker{font-size:11px;color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+button,.btn{font:inherit;cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700}.secondary{background:white;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 13px;font-weight:650}.danger{background:#fff2f2;color:#a21c25;border:1px solid #f1c7c9;border-radius:8px;padding:9px 13px}
+input,select{font:inherit;border:1px solid #cbd5df;border-radius:8px;padding:10px;background:white;color:var(--ink);max-width:100%}label{font-size:12px;font-weight:700;color:#4e6074;display:block;margin:10px 0 5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.progress{height:9px;background:#e8edf2;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;background:#2c8a61;width:0;transition:.2s}
+.checkrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eef1f4}.checkrow:last-child{border:0}.checkrow input{margin-top:5px}
+.flash{min-height:220px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#fff,#f4f8fc);display:flex;align-items:center;justify-content:center;text-align:center;padding:26px;cursor:pointer;position:relative}
+.flash .face{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);font-weight:800}.flash .content{font-size:22px;font-weight:700;max-width:650px;color:var(--navy);margin-top:12px}
+.options{display:grid;gap:9px;margin:14px 0}.option{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;cursor:pointer}.option:hover{border-color:var(--blue)}.option.correct{border-color:#3a9a70;background:#effaf4}.option.wrong{border-color:#cf555b;background:#fff2f2}
+.feedback{border-radius:9px;padding:12px;background:#f1f5f9;margin:12px 0}.formula{padding:12px 14px;border:1px solid var(--line);border-radius:9px;margin:9px 0;background:#fbfcfe}.formula code{display:block;color:#123e68;font-size:15px;white-space:normal;margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{background:#f4f7fa;color:#4e6074}
+.result{font-size:24px;font-weight:800;color:var(--green);margin-top:8px}
+.activity-wrap{margin-top:16px}.activity-card{border:1px solid var(--line);border-radius:11px;padding:14px;margin:12px 0;background:#fbfcfe}.activity-card h4{margin:0 0 8px;color:var(--navy);font-size:15px}.activity-card p{margin:7px 0}.activity-card textarea{width:100%;min-height:84px;border:1px solid #cbd5df;border-radius:8px;padding:10px;font:inherit;resize:vertical}.activity-card .feedback{margin-top:10px}.activity-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.activity-meta{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}.activity-progress{display:flex;align-items:center;gap:10px;margin:12px 0}.activity-progress .progress{flex:1}.activity-option{display:flex;gap:9px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:8px;margin:7px 0;background:white;cursor:pointer}.activity-option input{margin-top:4px}.activity-option:has(input:checked){border-color:var(--blue);background:#f1f7fd}.activity-card .primary:disabled{opacity:.5;cursor:not-allowed}.topic{font-size:12px;color:var(--blue);font-weight:700}
+footer{max-width:1180px;margin:auto;padding:0 20px 35px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.shell{padding:14px}.panel{padding:15px}header{padding:24px 20px}}
+
+.recap{border:1px solid var(--line);border-radius:11px;background:#f7f9fc;margin:14px 0;padding:0 14px}.recap summary{cursor:pointer;list-style:none;padding:13px 22px 13px 0;font-weight:800;color:var(--navy);position:relative}.recap summary::-webkit-details-marker{display:none}.recap summary:after{content:'+';position:absolute;right:2px;font-size:20px;top:8px;color:var(--blue)}.recap[open] summary:after{content:'−'}.recap-body{border-top:1px solid var(--line);padding:10px 0 12px}.recap-body h4{margin:10px 0 4px;color:var(--navy)}.recap-body ul{margin:5px 0 10px;padding-left:20px}.recap-body li{margin:4px 0;line-height:1.45}.recap-body .small{margin-top:10px}
+</style></head>
+<body>
+<header><div class="eyebrow">NovaSBE · Private Equity</div><h1>Exam Study Hub</h1>
+<p>Exam-preparation mode: you already know the material, so use this hub for timed questions, handwritten calculations, exam simulations and targeted correction. No more lesson-style revision.</p>
+<div class="examstrip"><span class="pill">3 practice days + 1 exam warm-up day</span><span class="pill">90-minute paper exam</span><span class="pill">MCQ + calculations + open answers</span><span class="pill">Closed-book · non-programmable calculator</span></div></header>
+<div class="shell">
+<div class="stats">
+<div class="stat"><small>Practice sessions logged</small><strong id="doneCount">0</strong></div>
+<div class="stat"><small>Quiz accuracy</small><strong id="accuracy">—</strong></div>
+<div class="stat"><small>Practice minutes</small><strong id="known">0</strong></div>
+<div class="stat"><small>Study streak</small><strong id="streak">Start today</strong></div>
+</div>
+<nav class="tabs">
+<button class="active" data-tab="home">Overview</button><button data-tab="practiceplan">4-day practice plan</button><button data-tab="quiz">MCQ practice</button><button data-tab="calculators">Calculation lab</button><button data-tab="mock">90-min mock</button><button data-tab="plan">Error log &amp; study time</button><button data-tab="cards">Flashcards (optional)</button><button data-tab="formulas">Formula reference (optional)</button>
+</nav>
+<section class="active" id="home">
+<h2>Practice mode</h2><p class="lead">The priority is now exam performance: solve first, check second, correct mistakes, then retry similar questions. The hub works offline in your browser.</p>
+<div class="grid">
+<div class="panel"><div class="kicker">Main rule</div><h3>Attempt before checking</h3><ul><li>Work on paper, closed-book, with a non-programmable calculator.</li><li>Show every formula, intermediate step and unit.</li><li>Do not reveal solutions until you have committed to an answer.</li><li>Record each mistake and redo the question later without help.</li></ul></div>
+<div class="panel"><div class="kicker">Suggested 90-minute pacing</div><h3>Keep time under control</h3><table><tr><th>Section</th><th>Suggested time</th></tr><tr><td>Multiple choice</td><td>18 min</td></tr><tr><td>Short calculations / explanations</td><td>27 min</td></tr><tr><td>Long case / modelling question</td><td>40 min</td></tr><tr><td>Review</td><td>5 min</td></tr></table><p class="small">Suggested practice allocation, not an official exam weighting.</p></div>
+<div class="panel"><div class="kicker">Daily commitment</div><h3>Three focused hours</h3><p>Days 1–3 now follow the teaching sequence: PE foundations and due diligence; equity and debt structuring; then LBO valuation, returns, governance and exits. Day 4 is a short exam warm-up simulation.</p><button class="primary" onclick="switchTab('practiceplan')">Open the 4-day plan</button></div>
+<div class="panel"><div class="kicker">Correction loop</div><h3>Fix the reason, not just the answer</h3><p>When an answer is wrong, identify whether the issue was concept selection, formula, setup, arithmetic, or interpretation. Retry the same skill with new numbers.</p><button class="primary" onclick="switchTab('plan')">Open error log</button></div>
+</div>
+<div class="panel"><div class="row between"><div><h3>Automatic exam-preparation progress</h3><p class="small" id="overallCount">0 of 0 interactive questions completed</p></div><strong id="overallPct">0%</strong></div><div class="progress"><i id="overallBar"></i></div><p class="small">This bar updates automatically as you complete and mark the MCQs, short answers and case studies in the three-day plan. No manual checklist is needed.</p></div>
+</section>
+<section id="practiceplan">
+<h2>Your 4-day exam-practice plan</h2>
+<p class="lead">Days 1–3 are each 3 hours (180 minutes). Day 4 is a short 30-minute warm-up to use immediately before the exam. The exercise mix follows the structure and point weighting shown in the sample exams: MCQs 4/20 (20%), short answers 6/20 (30%), and case studies 10/20 (50%). This is a practice allocation based on the examples, not a guarantee of the exact exam format.</p>
+<div class="panel">
+<div class="kicker">How the workload is weighted</div>
+<div class="grid">
+<div><b>20% · Multiple choice</b><div class="progress"><i style="width:20%"></i></div><p class="small">Fast concept checks and definitions.</p></div>
+<div><b>30% · Short answers</b><div class="progress"><i style="width:30%"></i></div><p class="small">Calculations and concise explanations.</p></div>
+<div><b>50% · Case studies</b><div class="progress"><i style="width:50%"></i></div><p class="small">Multi-step analysis, modelling and interpretation.</p></div>
+</div>
+</div>
+<div aria-label="Choose practice day" class="day-tabs" role="tablist">
+<button aria-selected="true" class="active" data-day="day1plan" onclick="switchPracticeDay('day1plan')" role="tab" type="button">Day 1 · PE foundations &amp; due diligence</button>
+<button aria-selected="false" data-day="day2plan" onclick="switchPracticeDay('day2plan')" role="tab" type="button">Day 2 · Deal structuring</button>
+<button aria-selected="false" data-day="day3plan" onclick="switchPracticeDay('day3plan')" role="tab" type="button">Day 3 · LBO, returns &amp; value creation</button>
+<button aria-selected="false" data-day="day4plan" onclick="switchPracticeDay('day4plan')" role="tab" type="button">Day 4 · Exam simulation</button>
+</div>
+<div class="panel day-plan-panel active" id="day1plan">
+<div class="row between"><div><div class="kicker">Day 1 · Classes 1–2: PE foundations and due diligence</div><h3>Understand the investment decision from the start</h3></div><strong id="day1pct">0%</strong></div>
+<div class="progress"><i id="day1bar"></i></div>
+<p class="small">Follow the opening course sequence: PE industry and stakeholders, fund structure, investment process and due diligence. Total: 180 minutes.</p>
+<details class="recap"><summary>Quick recap before you start · PE foundations and due diligence</summary><div class="recap-body">
+<h4>Part A — Theoretical recap</h4>
+<h4>1. Introduction to Private Equity</h4>
+<ul>
+<li><b>Private Equity (PE)</b> involves investing in companies outside public markets, typically with an active ownership approach and a defined investment horizon.</li>
+<li><b>Limited Partners (LPs)</b> commit capital to the fund. The <b>General Partner (GP)</b> manages the fund, selects investments and oversees portfolio companies.</li>
+<li>The typical PE lifecycle follows origination, acquisition, portfolio management and exit. The investment professional assesses opportunities, executes transactions, monitors performance and ultimately realises value.</li>
+<li>The Investment Committee (IC) paper presents the opportunity and supports a decision. It should make the investment rationale, key assumptions, risks, structure, valuation, returns and exit logic clear.</li>
+</ul>
+<h4>2. Due Diligence</h4>
+<ul>
+<li>Commercial due diligence tests the market, customers, competitors, market growth and the credibility of the commercial plan.</li>
+<li>Financial due diligence tests historical performance, quality of earnings, EBITDA adjustments, cash conversion, working capital, debt and forecasts.</li>
+<li>Operational, legal, tax, technology, HR and other workstreams investigate risks and execution requirements relevant to the target.</li>
+<li>For each issue, identify the question to resolve, the evidence required, the risk if the assumption is wrong and the impact on valuation or the investment decision.</li>
+</ul>
+<h4>Part B — Practical exam approach</h4>
+<ul>
+<li>Prioritise the diligence questions that could change the investment decision, valuation or transaction structure.</li>
+<li>Separate facts already verified from assumptions that still require diligence.</li>
+<li>When reviewing a case, prioritise the few diligence questions that could change the decision, price, structure or expected return.</li>
+</ul>
+<div class="recap-example"><b>Mini-example:</b> If three customers represent 55% of revenue, test customer retention, contract terms, renewal timing and the commercial pipeline. If EBITDA includes a one-off supplier rebate, normalise earnings before relying on the valuation.</div>
+<p class="small"><b>Exam checklist:</b> identify relevant DD workstreams, distinguish fact from assumption, and explain how a diligence finding could affect the deal.</p>
+</div></details>
+<table><tr><th>Time</th><th>Exercise block</th><th>Target</th></tr><tr><td>00:00–00:30</td><td>MCQs: PE industry, LPs/GPs, fund lifecycle, investment process and due diligence</td><td>10 MCQs</td></tr><tr><td>00:30–01:20</td><td>Short answers: IC paper, commercial / financial DD and prioritising diligence questions</td><td>7 questions</td></tr><tr><td>01:20–02:50</td><td>Case studies: assess an LBO candidate and identify key diligence risks</td><td>3 cases</td></tr><tr><td>02:50–03:00</td><td>Mark, correct and record recurring errors</td><td>Error log</td></tr></table>
+<div class="activity-wrap" id="day1activities"></div>
+</div>
+<div class="panel day-plan-panel" id="day2plan">
+<div class="row between"><div><div class="kicker">Day 2 · Classes 3–6: Due diligence follow-through and deal structuring</div><h3>Structure the equity and financing package</h3></div><strong id="day2pct">0%</strong></div>
+<div class="progress"><i id="day2bar"></i></div>
+<p class="small">Continue from due diligence into acquisition structure: Sources &amp; Uses, equity instruments, management incentives, debt tranches, covenants and leverage. Total: 180 minutes.</p>
+<details class="recap"><summary>Quick recap before you start · Deal structuring</summary><div class="recap-body"><p class="small">Study in the class sequence: (1) Sources &amp; Uses and acquisition structure; (2) ordinary / preferred equity, shareholder loans and management incentives; (3) debt instruments and financing terms; (4) covenants, leverage and refinancing.</p><h4>Part A — Theoretical recap</h4>
+<h4>1. Sources &amp; Uses and transaction funding</h4>
+<ul>
+<li><b>Uses</b> describe what the transaction must pay for: purchase consideration / acquisition of shares, refinancing of existing net debt and transaction-related fees or expenses.</li>
+<li><b>Sources</b> describe where the money comes from: debt facilities, subordinated / mezzanine instruments and equity from the PE fund, co-investors or management.</li>
+<li><b>Total Sources must equal Total Uses.</b> In many exercises, sponsor equity is the balancing figure after the other sources and uses have been determined.</li>
+<li>Do not confuse <b>EV</b> with the price paid for shares. The equity purchase price and the refinancing of net debt together help bridge to EV; fees may be additional uses.</li>
+</ul>
+<h4>2. Debt instruments and capital structure</h4>
+<ul>
+<li><b>Senior debt</b> has priority over subordinated debt in the capital structure and generally carries lower risk / pricing. Term Loan A, B and C may have different amortisation and repayment profiles as defined in the financing terms.</li>
+<li><b>Subordinated debt / mezzanine</b> ranks behind senior debt. Mezzanine may combine a cash coupon, payment-in-kind (PIK) interest and an <b>equity kicker</b>, depending on the instrument.</li>
+<li><b>PIK interest</b> is not paid in cash currently; it is added to the loan balance and generally compounds, increasing the amount due at repayment.</li>
+<li><b>Equity kicker</b> gives the debt provider an additional equity-linked return, alongside the debt return.</li>
+<li>More leverage can increase the equity return when the business return exceeds the cost of debt, but it also increases fixed financial obligations and downside risk. Debt does not automatically improve returns.</li>
+</ul>
+<h4>3. Equity instruments and management incentives</h4>
+<ul>
+<li><b>Ordinary equity</b> participates in residual equity value after claims with priority have been met.</li>
+<li><b>Preferred shares / fixed-return instruments / shareholder loans</b> can have contractual return or priority features. Their precise economics depend on the terms provided in the case.</li>
+<li><b>Management co-investment</b> means managers invest their own money alongside the sponsor.</li>
+<li><b>Sweet equity</b> is management equity designed to create meaningful upside and align management with the sponsor's value-creation objectives. It is important to distinguish the percentage ownership from the amount invested and from the proceeds under the waterfall.</li>
+<li>When calculating proceeds, identify the ownership percentages, instrument priority, any preferred return and the order in which distributions are made. Do not assume all equity receives proceeds pro rata if the instruments have different rights.</li>
+</ul>
+<h4>4. Covenants and financing discipline</h4>
+<ul>
+<li>Financial covenants monitor whether the borrower can service and repay debt. The course framework includes <b>Cash Cover</b>, <b>Leverage Cover</b> and <b>Interest Cover</b>.</li>
+<li>Maximum leverage and covenant levels are assessed against a conservative <b>Bank Case</b>; the proposed debt should also be tested against the Investment Case and Management Case.</li>
+<li>Debt terms include maturity, cost of debt, repayment schedule and potentially facilities for capex. These assumptions feed the operating model, cash flow and covenant calculations.</li>
+</ul>
+<h4>Part B — Calculational recap</h4>
+<h4>1. Sources &amp; Uses</h4>
+<ul>
+<li>List every use separately: share purchase / EV components, refinancing, fees and other specified transaction costs.</li>
+<li>List every source separately: each debt tranche, fixed-return or preferred instruments, ordinary equity and management investment.</li>
+<li><b>Total Sources = Total Uses.</b> Calculate sponsor equity only after checking all other sources and uses.</li>
+<li>Where requested, express each funding source as a percentage of total sources and as a multiple of EBITDA.</li>
+</ul>
+<h4>2. Shareholder proceeds and ownership</h4>
+<ul>
+<li>Start with the agreed transaction EV and bridge to equity value after net debt and other relevant adjustments.</li>
+<li>Apply the transaction structure: identify which shareholder sells, which rolls over / reinvests and which retains an indirect interest through an SPV.</li>
+<li>Deduct acquisition debt at the relevant holding vehicle where the question requires it. Do not allocate EV directly to shareholders as if it were equity proceeds.</li>
+</ul>
+<h4>3. PIK and debt balance</h4>
+<ul>
+<li>For a simple annual compounding PIK instrument: <b>Closing Debt = Opening Debt × (1 + PIK rate)<sup>years</sup></b>, assuming no repayments or other changes.</li>
+<li>If cash interest and PIK interest are both present, calculate them separately and follow the question's convention for whether interest is charged on the opening or average balance.</li>
+</ul>
+<h4>4. Sweet equity and exit waterfall</h4>
+<ul>
+<li>Calculate exit EV, then subtract exit net debt and any senior claims to find the equity value available for distribution.</li>
+<li>Apply the waterfall in order: repay / satisfy priority instruments and preferred returns first, then allocate residual proceeds according to the stated ordinary / sweet equity split.</li>
+<li>If the sponsor's proceeds represent a known percentage of total equity proceeds, solve for total proceeds before calculating the management share.</li>
+</ul>
+<div class="recap-example"><b>Mini-example:</b> If total transaction uses are €120m and debt sources are €70m, the total equity requirement is €50m. If management invests €5m as part of that €50m, the remaining equity requirement from the sponsor and other investors is €45m.</div>
+<p class="small"><b>Exam checklist:</b> Sources and Uses must balance; state whether a figure is EV or equity value; show the ranking of debt / equity instruments; keep management investment separate from sweet-equity allocation; apply the exact waterfall given in the question.</p></div></details>
+<table><tr><th>Time</th><th>Exercise block</th><th>Target</th></tr><tr><td>00:00–00:30</td><td>MCQs: Sources &amp; Uses, equity instruments, management incentives, debt tranches and covenants</td><td>10 MCQs</td></tr><tr><td>00:30–01:20</td><td>Short answers: funding balance, FRI / preferred returns, management sweet equity, PIK and covenant ratios</td><td>7 questions</td></tr><tr><td>01:20–02:50</td><td>Case studies: full Sources &amp; Uses, capital structure and exit waterfall / management proceeds</td><td>3 cases</td></tr><tr><td>02:50–03:00</td><td>Mark, correct and identify repeated structuring mistakes</td><td>Error log</td></tr></table>
+<div class="activity-wrap" id="day2activities"></div>
+</div>
+<div class="panel day-plan-panel" id="day3plan">
+<div class="row between"><div><div class="kicker">Day 3 · Classes 7–10: LBO valuation, returns, governance and exits</div><h3>Bring the deal together and assess investment performance</h3></div><strong id="day3pct">0%</strong></div>
+<div class="progress"><i id="day3bar"></i></div>
+<p class="small">Follow the later course sequence: LBO valuation and modelling, cash flow and returns waterfall, returns analysis, then ownership, governance, value creation and exit options.</p>
+<details class="recap"><summary>Quick recap before you start · PE fundamentals and investment judgement</summary><div class="recap-body"><h4>Valuation and LBO calculation recap</h4>
+<ul>
+<li><b>EV = EBITDA × EV/EBITDA multiple.</b> Keep enterprise value separate from the equity value attributable to shareholders.</li>
+<li><b>Equity value = EV − net debt</b> (then apply any specified debt-like items and working-capital adjustments).</li>
+<li><b>MOIC = equity proceeds / equity invested.</b> For a single investment and single exit, <b>IRR = MOIC<sup>1 / years</sup> − 1</b>.</li>
+<li>Returns can come from EBITDA growth, multiple changes and cash generation / debt paydown. Explain each driver rather than attributing all return to EBITDA growth.</li>
+<li>In an exit waterfall, calculate exit EV, subtract net debt and other priority claims, then distribute proceeds according to the instrument ranking and ownership terms.</li>
+</ul>
+<div class="recap-example"><b>Mini-example:</b> Entry EBITDA €12m at 8.0x gives entry EV of €96m. If entry net debt is €50m, entry equity is €46m. Exit EBITDA €16m at 8.5x gives exit EV of €136m; with €30m exit net debt, exit equity is €106m before any other claims.</div>
+<div class="feedback"><b>Class order for this day:</b><ol><li>LBO valuation and modelling: entry / exit EV, equity value and debt.</li><li>Cash flow, debt repayment and returns waterfall.</li><li>MOIC, IRR and return drivers.</li><li>Ownership and governance; value-creation strategies.</li><li>Exit routes, buyer universe, timing and exit multiples.</li></ol></div><h4>Part A — Theoretical recap</h4>
+<h4>1. Private Equity fund structure and stakeholders</h4>
+<ul>
+<li><b>Limited Partners (LPs)</b> are the investors who commit capital to the fund. Examples commonly include pension funds, insurance companies, sovereign wealth funds, endowments and other institutional investors.</li>
+<li><b>General Partner (GP)</b> manages the fund, makes and monitors investments and is responsible for executing the fund strategy.</li>
+<li><b>Management fee</b> compensates the GP for managing the fund. <b>Carried interest (carry)</b> is performance-related compensation for the GP, subject to the fund's distribution terms and any hurdle / preferred return.</li>
+<li><b>Hurdle rate</b> is the minimum return threshold that must be met before carry is allocated, subject to the fund's terms. A catch-up provision, if included, affects how distributions are allocated after the hurdle.</li>
+<li><b>Dry powder</b> is capital available to a fund to invest in new opportunities. Fund lifecycle concepts include fundraising, investment, portfolio management / value creation and harvesting / exits.</li>
+</ul>
+<h4>2. PE strategies and investment process</h4>
+<ul>
+<li>Private Equity includes different strategies such as venture capital, growth capital, buyouts, distressed / restructuring and mezzanine. They differ in company maturity, risk, financing structure, ownership involvement and expected return.</li>
+<li>A typical PE process follows origination, screening, due diligence, valuation and structuring, execution, active portfolio management and exit.</li>
+<li>The investment decision should be supported by evidence on market attractiveness, company performance, value-creation opportunities, entry price / structure, exit options and key risks.</li>
+</ul>
+<h4>3. Due diligence and investment judgement</h4>
+<ul>
+<li>Due diligence tests the company's financial, commercial and operational position and the assumptions behind the business plan. It should identify risks, validate the company's financial and operating position and determine what still needs to be investigated.</li>
+<li>Relevant workstreams can include market / commercial, financial, operational, management, legal, tax and other specialist areas where relevant to the target.</li>
+<li>For an investment decision, separate verified facts from management projections and sponsor assumptions. Test downside cases and explain what evidence would invalidate the investment assumptions.</li>
+</ul>
+<h4>4. Portfolio management, governance and value creation</h4>
+<ul>
+<li>PE ownership is active: define a value-creation roadmap, establish governance and responsibilities, monitor performance and implement change where required.</li>
+<li>Value creation can come from <b>top-line growth</b> (sales effectiveness, pricing, channels, products, geographic expansion), <b>bottom-line improvement</b> (procurement, overhead, logistics, operational efficiency) and <b>financial structure</b> (working capital, capex discipline, surplus cash and debt repayment).</li>
+<li>Use KPIs and reporting to monitor whether initiatives deliver the outcomes assumed in the investment case. The first 100 days often focus on governance, business continuity, strategy alignment and prioritised value-capture initiatives.</li>
+<li>Governance includes an active owner mindset, effective board oversight, aligned management incentives and fact-based decision-making.</li>
+</ul>
+<h4>5. Exits and investment performance</h4>
+<ul>
+<li>Common exit routes include a <b>trade sale</b> to a strategic buyer, an <b>IPO</b>, a <b>secondary sale</b> to another PE investor and other routes such as recapitalisation where relevant.</li>
+<li>Exit planning should consider buyer universe, timing, market conditions, company readiness, sustainable earnings and the valuation assumptions.</li>
+<li>Do not rely on multiple expansion without evidence. Test the exit multiple and other key assumptions with sensitivities and assess returns on a risk-adjusted basis.</li>
+<li>Fund performance measures include <b>IRR</b> and <b>money multiple / MOIC</b>. At fund level, cash distributions and paid-in capital measures such as DPI may also appear in exam questions.</li>
+</ul>
+<h4>Part B — Calculational recap</h4>
+<h4>1. Fund economics and carried interest</h4>
+<ul>
+<li>Read the fund terms carefully: committed / invested capital, management fee basis, investment period, hurdle rate, carry percentage, catch-up and distribution waterfall.</li>
+<li>Apply the waterfall in the exact order stated. A typical structure may return contributed capital, then pay the hurdle / preferred return, then provide GP catch-up, then split residual proceeds between LPs and GP. Do not assume a catch-up exists unless the terms say so.</li>
+<li>Calculate fees using the stated fee base and period. The base may change after the investment period; follow the wording of the question.</li>
+</ul>
+<h4>2. Investment returns and valuation</h4>
+<ul>
+<li>Calculate entry / exit EV from EBITDA and the relevant multiple; bridge EV to equity using net debt; calculate equity MOIC and annualised IRR using the holding period.</li>
+<li>For an exit-price question, work backwards from the required fund proceeds, adjust for management / sweet equity and other equity claims, then add exit net debt to derive the required EV. Convert EV to an exit multiple only if requested.</li>
+<li>For a target IRR, calculate the required exit equity proceeds from the entry equity and holding period before solving for the required exit EV / multiple.</li>
+</ul>
+<h4>3. Cash flow, debt service and covenants</h4>
+<ul>
+<li><b>Cash Cover = Cash Flow Available for Debt Service ÷ (Cash Interest + Debt Repayments).</b></li>
+<li><b>Leverage Cover = Net Debt ÷ LTM EBITDA.</b></li>
+<li><b>Interest Cover = LTM EBITDA ÷ Net Interest.</b></li>
+<li>Check the definition and period of every input. Do not substitute EBITDA for cash flow available for debt service.</li>
+</ul>
+<h4>4. Trading / transaction multiples and adjustments</h4>
+<ul>
+<li>When calculating EV/EBITDA, construct EV from equity value plus net debt and any specified debt-like items, then adjust EBITDA for supported non-recurring items if instructed.</li>
+<li>Be careful with maintenance-capex-intensive businesses: EBITDA alone may not reflect the cash required to sustain operations. Use the metric / multiple requested by the question and explain the limitation where relevant.</li>
+</ul>
+<div class="recap-example"><b>Mini-example:</b> A fund invests €40m and later receives €80m after 3 years. The investment MOIC is 2.0x and the single-entry / single-exit IRR is (2.0)<sup>1/3</sup> − 1 = approximately 26.0%.</div>
+<p class="small"><b>Exam checklist:</b> answer the question asked; define key terms precisely; explain the investment logic; show formulas and workings; state assumptions; and distinguish company-level returns from fund-level returns after fees and carry.</p></div></details>
+<table><tr><th>Time</th><th>Exercise block</th><th>Target</th></tr><tr><td>00:00–00:30</td><td>MCQs: EV / equity bridges, LBO mechanics, cash flow, returns, governance and exits</td><td>15 MCQs</td></tr><tr><td>00:30–01:20</td><td>Short answers: entry / exit valuation, debt paydown, MOIC / IRR, return drivers and exit judgement</td><td>8 questions</td></tr><tr><td>01:20–02:40</td><td>Case studies: LBO returns, leverage and cash flow, value-creation plan and exit analysis</td><td>4 cases</td></tr><tr><td>02:40–03:00</td><td>Mark, correct and redo the weakest calculation or written answer without notes</td><td>Error log</td></tr></table>
+<div class="activity-wrap" id="day3activities"></div>
+<div class="panel day-plan-panel" id="day4plan">
+<div class="row between"><div><div class="kicker">Day 4 · Immediately before the exam</div><h3>30-minute exam warm-up simulation</h3></div><strong>30 min</strong></div>
+<p class="lead">A compact mixed-format paper to reactivate the main course concepts and get you into exam mode. Work closed-book, use paper for calculations, and reveal the guides only after committing to your answers.</p>
+<div class="panel" style="background:#f7f9fc">
+<div class="row between"><b>Warm-up countdown</b><div class="row"><strong id="warmTimer" style="font-size:24px;color:var(--navy)">30:00</strong><button class="primary" id="warmBtn" onclick="toggleWarmTimer()" type="button">Start simulation</button></div></div>
+<div class="progress"><i id="warmBar"></i></div>
+<p class="small">Pause if needed. The timer does not auto-submit your answers.</p>
+</div>
+<div class="activity-card">
+<div class="activity-meta">Part 1 · Multiple choice · 8 minutes</div><h4>Question 1 — Due diligence</h4>
+<p>Which workstream primarily tests market size, customer demand, competitors and the credibility of the commercial plan?</p>
+<label class="activity-option"><input name="warmq1" type="radio" value="a"/> Tax due diligence</label>
+<label class="activity-option"><input name="warmq1" type="radio" value="b"/> Commercial due diligence</label>
+<label class="activity-option"><input name="warmq1" type="radio" value="c"/> Legal due diligence</label>
+<label class="activity-option"><input name="warmq1" type="radio" value="d"/> Financial due diligence</label>
+<details class="recap"><summary>Reveal answer and explanation</summary><div class="recap-body">Correct answer: <b>B</b>. Commercial due diligence tests market attractiveness, customer dynamics, competition and whether the business plan assumptions are credible.</div></details>
+</div>
+<div class="activity-card">
+<div class="activity-meta">Part 1 · Multiple choice · 8 minutes</div><h4>Question 2 — Sources &amp; Uses</h4>
+<p>Total transaction uses are €150m. Debt sources are €90m and management invests €5m. How much sponsor / other equity is required?</p>
+<label class="activity-option"><input name="warmq2" type="radio" value="a"/> €45m</label>
+<label class="activity-option"><input name="warmq2" type="radio" value="b"/> €55m</label>
+<label class="activity-option"><input name="warmq2" type="radio" value="c"/> €60m</label>
+<label class="activity-option"><input name="warmq2" type="radio" value="d"/> €65m</label>
+<details class="recap"><summary>Reveal answer and explanation</summary><div class="recap-body">Correct answer: <b>B, €55m</b>. Total equity required is €150m − €90m = €60m. After management's €5m contribution, sponsor / other equity is €55m.</div></details>
+</div>
+<div class="activity-card">
+<div class="activity-meta">Part 2 · Short answer · 10 minutes</div><h4>Question 3 — LBO returns</h4>
+<p>A sponsor invests €40m and receives €80m after 3 years, with no interim distributions. Calculate MOIC and annualised IRR. Show your workings.</p>
+<textarea id="warmAnswer3" placeholder="Write your calculation here…"></textarea>
+<details class="recap"><summary>Reveal marking guide</summary><div class="recap-body">MOIC = €80m / €40m = <b>2.0x</b>. IRR = (2.0)^(1/3) − 1 = approximately <b>26.0%</b>. Award yourself credit for the correct MOIC, correct holding period and annualised IRR formula / result.</div></details>
+</div>
+<div class="activity-card">
+<div class="activity-meta">Part 3 · Mini-case · 10 minutes</div><h4>Question 4 — Exit and value creation</h4>
+<p>A portfolio company has grown EBITDA from €12m to €16m. Entry EV/EBITDA was 8.0x and exit EV/EBITDA is 8.5x. Exit net debt is €30m. At exit, identify (i) exit EV, (ii) exit equity value, and (iii) two questions you would ask before concluding that the investment performed well. Assume no other equity adjustments.</p>
+<textarea id="warmAnswer4" placeholder="Write your calculations and interpretation here…"></textarea>
+<details class="recap"><summary>Reveal marking guide</summary><div class="recap-body">Exit EV = €16m × 8.5x = <b>€136m</b>. Exit equity value = €136m − €30m net debt = <b>€106m</b>. Good evaluation points include entry equity invested / entry net debt, cash flow and debt paydown over the holding period, capex and working-capital needs, whether EBITDA growth is sustainable, the reasons for multiple expansion, and the original investment case / risks. The question does not provide enough information to calculate MOIC or IRR.</div></details>
+</div>
+<div class="feedback"><b>How to use the result:</b> Check the two MCQs and mark the written questions against the guides. If one area feels rusty, review only that formula or concept for a few minutes. Then stop. The goal is recall and confidence, not cramming.</div>
+</div>
+</div>
+</section>
+<section id="cards">
+<h2>Flip flashcards</h2><p class="lead">Tap the card to reveal the answer. Mark whether you could recall it without help.</p>
+<div class="panel">
+<div class="row between"><span class="topic" id="cardIndex">Card 1 of 20</span><span class="small" id="cardCategory">PE foundations</span></div>
+<div class="flash" id="flash" onclick="flipCard()"><div><div class="face" id="face">Question</div><div class="content" id="cardText"></div><div class="small" style="margin-top:16px">Tap to flip</div></div></div>
+<div class="row between" style="margin-top:13px"><button class="secondary" onclick="prevCard()">← Previous</button><div class="row"><button class="danger" onclick="rateCard(false)">✕ Review again</button><button class="primary" onclick="rateCard(true)">✓ I know it</button></div><button class="secondary" onclick="nextCard()">Next →</button></div>
+</div>
+<div class="panel"><div class="row between"><h3>Deck progress</h3><span id="deckPct">0% known</span></div><div class="progress"><i id="deckBar"></i></div></div>
+</section>
+<section id="quiz">
+<h2>Multiple-choice practice</h2><p class="lead">Questions are modelled on the style and concepts found in the uploaded sample and past exams. Select one answer; explanations follow your attempt.</p>
+<div class="panel">
+<div class="row between"><span class="topic" id="quizCount">Question 1</span><span class="small" id="quizScore">Score: 0 / 0</span></div>
+<h3 id="qText"></h3><div class="options" id="qOptions"></div><div class="feedback" id="qFeedback" style="display:none"></div>
+<div class="row between"><button class="secondary" onclick="resetQuiz()">Restart quiz</button><button class="primary" disabled="" id="nextQ" onclick="nextQuestion()">Next question →</button></div>
+</div></section>
+<section id="formulas">
+<h2>Formula trainer</h2><p class="lead">Learn these until you can write them from memory. The actual exam does not permit a formula sheet.</p>
+<div class="panel"><input id="formulaSearch" oninput="renderFormulas()" placeholder="Search a formula or concept…" style="width:100%"/><div class="row" style="margin:10px 0"><select id="formulaFilter" onchange="renderFormulas()"><option value="all">All topics</option><option>Returns</option><option>Valuation</option><option>Debt &amp; covenants</option><option>Cash flow</option><option>Fund economics</option></select><button class="secondary" onclick="toggleAllFormulas()">Show / hide all explanations</button></div><div id="formulaList"></div></div>
+</section>
+<section id="calculators">
+<h2>Calculation lab</h2><p class="lead">Use the calculators to verify your handwritten workings. All inputs are illustrative and can be changed.</p>
+<div class="grid">
+<div class="panel"><div class="kicker">1 · Enterprise and equity value</div><h3>EV ↔ Equity value</h3><label>EBITDA (€m)</label><input id="evEbitda" step=".1" type="number" value="10"/><label>EV / EBITDA multiple (x)</label><input id="evMultiple" step=".1" type="number" value="7.5"/><label>Net debt (€m)</label><input id="netDebt" step=".1" type="number" value="15"/><label>Net debt-like items (€m)</label><input id="debtLike" step=".1" type="number" value="0"/><button class="primary" onclick="calcEV()">Calculate</button><div class="result" id="evResult">EV €75.0m</div><div class="small" id="evDetail">Equity value = EV − net debt − net debt-like items.</div></div>
+<div class="panel"><div class="kicker">2 · Investment return</div><h3>MOIC and annualised IRR</h3><label>Equity invested (€m)</label><input id="equityIn" step=".1" type="number" value="20"/><label>Equity proceeds (€m)</label><input id="equityOut" step=".1" type="number" value="60"/><label>Holding period (years)</label><input id="holding" step=".5" type="number" value="5"/><button class="primary" onclick="calcReturns()">Calculate</button><div class="result" id="returnResult">MOIC 3.00x</div><div class="small" id="returnDetail">IRR assumes one investment at entry and one receipt at exit.</div></div>
+<div class="panel"><div class="kicker">3 · Debt covenant ratios</div><h3>Cash cover and leverage</h3><label>Cash flow available for debt service</label><input id="cfads" type="number" value="360"/><label>Cash interest</label><input id="cashInterest" type="number" value="30"/><label>Debt repayments</label><input id="repayments" type="number" value="300"/><label>Net debt</label><input id="netDebtCov" type="number" value="3000"/><label>EBITDA</label><input id="ebitdaCov" type="number" value="2400"/><button class="primary" onclick="calcCovenants()">Calculate</button><div class="result" id="covResult">Cash cover 1.09x</div><div class="small" id="covDetail">Leverage = net debt / EBITDA.</div></div>
+<div class="panel"><div class="kicker">4 · LBO returns bridge</div><h3>Separate the value drivers</h3><label>Entry EBITDA</label><input id="bridgeEBITDA" type="number" value="100"/><label>Entry multiple</label><input id="bridgeEntry" type="number" value="8"/><label>Exit EBITDA</label><input id="bridgeExitEBITDA" type="number" value="150"/><label>Exit multiple</label><input id="bridgeExit" type="number" value="10"/><label>Entry net debt</label><input id="bridgeDebtIn" type="number" value="450"/><label>Exit net debt</label><input id="bridgeDebtOut" type="number" value="250"/><button class="primary" onclick="calcBridge()">Calculate</button><div class="result" id="bridgeResult">Equity: €1,250</div><div class="small" id="bridgeDetail">Bridge decomposes equity value change into EBITDA growth, multiple change and deleveraging.</div></div>
+</div></section>
+<section id="plan">
+<h2>Error log &amp; study time</h2><p class="lead">Use this to track practice time and recurring mistakes. The goal is not to reread the course; it is to eliminate errors before the exam.</p>
+<div class="panel"><div class="row between"><h3>Practice log</h3><button class="secondary" onclick="logStudy()">+ Log practice time</button></div><p class="muted" id="logText">No study sessions logged yet.</p><div id="logHistory"></div><button class="danger" onclick="clearProgress()">Reset all progress</button></div>
+</section>
+<section id="mock">
+<h2>90-minute exam simulator</h2><p class="lead">A timed practice mode to help you manage the paper exam. This is a practice set, not a prediction of the exact exam.</p>
+<div class="panel">
+<div class="row between"><div><div class="kicker">Time remaining</div><div id="timer" style="font-size:34px;font-weight:850;color:var(--navy)">90:00</div></div><div><div class="kicker">Mode</div><strong>Closed-book practice</strong></div><button class="primary" id="timerBtn" onclick="toggleTimer()">Start timer</button></div>
+<div class="progress" style="margin:12px 0"><i id="timerBar"></i></div>
+<p class="small">Suggested split: 18 minutes MCQ · 27 minutes short answers/calculations · 40 minutes case · 5 minutes review. Sit this as a real paper exam: no notes, no formula sheet, and show all calculations.</p>
+<label>Practice task — short calculation</label><p><b>A company has entry EBITDA of €10m, entry EV/EBITDA of 7.0x and entry net debt of €15m. At exit, EBITDA is €12m, the exit multiple is 7.5x and net debt is €10m. Calculate entry equity, exit equity, MOIC and 4-year IRR.</b></p>
+<button class="secondary" onclick="document.getElementById('mockSolution').hidden=!document.getElementById('mockSolution').hidden">Reveal worked check after attempting on paper</button>
+<div class="feedback" hidden="" id="mockSolution"><b>Check:</b> Entry EV = 10 × 7.0 = €70m; entry equity = 70 − 15 = €55m. Exit EV = 12 × 7.5 = €90m; exit equity = 90 − 10 = €80m. MOIC = 80 / 55 = 1.45x. Four-year IRR = (80 / 55)^(1/4) − 1 ≈ 9.8%. Show the full sequence on paper.</div>
+</div></section>
+</div>
+<footer>Practice-first version built around the uploaded Private Equity course materials and past/sample exam format. Keep the scope to material discussed in class. Use the chat for question-by-question marking and detailed correction.</footer>
+<script>
+const cards=[
+["What is private equity?","Invest in companies, improve them, then realise value through an exit.","Foundations"],
+["Who are LPs?","Investors providing capital to the PE fund (e.g. pension funds, insurers, family offices).","Fund structure"],
+["What does the GP do?","Manages the fund, sources and executes investments, oversees portfolio companies and exits.","Fund structure"],
+["What is carried interest?","The GP's share of investment profits, subject to the fund's agreed waterfall and hurdle.","Fund economics"],
+["What is dry powder?","Capital available to a fund for future investments at a given point in time.","Fund economics"],
+["What is an LBO?","An acquisition financed with significant debt, reducing the equity cheque required.","LBO"],
+["Name the three main LBO return drivers.","EBITDA growth, multiple arbitrage and deleveraging (cash generation).","LBO"],
+["Define multiple arbitrage.","An increase or decrease in the EV/EBITDA multiple between entry and exit.","LBO"],
+["What is deleveraging?","Reducing net debt using cash generated by the business or other proceeds.","LBO"],
+["What is due diligence?","Systematic investigation to validate assumptions, identify risks and opportunities before completion.","Due diligence"],
+["When does full DD usually begin in an auction?","Phase II, after a non-binding offer and sufficient buyer–seller commitment.","Due diligence"],
+["What is a sources & uses table?","Sources show where transaction funds come from; uses show what the funds pay for.","Structuring"],
+["What is sweet equity?","Management's equity participation, designed to provide strong upside and align incentives.","Management equity"],
+["What is a fixed return instrument (FRI)?","An equity instrument with a prior accrued return and seniority over ordinary equity in the waterfall.","Management equity"],
+["What is PIK interest?","Interest accrued onto the loan balance rather than paid in cash, typically repaid at maturity.","Debt"],
+["What is a financial covenant?","A contractual financial test imposed on the borrower to protect lenders.","Debt"],
+["Define cash cover.","Cash flow available for debt service divided by cash interest plus scheduled debt repayments.","Covenants"],
+["Define leverage ratio.","Net debt divided by EBITDA (unless the agreement specifies a different definition).","Covenants"],
+["What is a secondary sale?","An exit in which a PE fund sells its portfolio company to another PE fund.","Exits"]
+];
+let cardPos=0,flipped=false,known=JSON.parse(localStorage.getItem('peKnown')||'{}');
+// Restore the study-time log before the initial render (renderPlan reads this array).
+let logs=JSON.parse(localStorage.getItem('peLogs')||'[]');
+const questions=[
+{q:"Who provides the capital commitments to a typical PE fund?",o:["The GP","The LPs","Portfolio company management","The lenders"],a:1,e:"LPs are the fund investors; the GP manages the fund and makes investment decisions."},
+{q:"Equity proceeds divided by equity invested is called:",o:["IRR","Money multiple / MOIC","EV/EBITDA","Cash cover"],a:1,e:"MOIC (money multiple) is total equity proceeds divided by equity invested. It does not show the timing of cash flows."},
+{q:"Which combination best describes the three classic LBO return drivers?",o:["Revenue, tax and capex","EBITDA growth, multiple arbitrage and deleveraging","Debt, equity and cash","IRR, NPV and DPI"],a:1,e:"The course return bridge separates operating growth, valuation multiple change and net-debt reduction."},
+{q:"Full-blown due diligence in an auction process generally starts:",o:["Before origination","After a non-binding offer in Phase II","Only after closing","At exit"],a:1,e:"The slides explain that full DD is expensive and usually starts in Phase II after a non-binding offer."},
+{q:"Which item is a use of funds in an acquisition?",o:["Senior debt raised","PE fund equity injection","Purchase price and transaction fees","Management co-investment"],a:2,e:"Uses show where transaction cash is spent: purchase price, refinancing of net debt and fees."},
+{q:"Which statement about PIK interest is correct?",o:["It must be paid in cash every quarter","It accrues to the debt balance and is generally paid at maturity","It is always senior to bank debt","It reduces principal every year"],a:1,e:"PIK is non-cash interest that accrues/compounds and is typically repaid as a lump sum at maturity."},
+{q:"A secondary sale is:",o:["A sale to a strategic corporate buyer","A sale to another PE fund","An IPO","A dividend recapitalisation"],a:1,e:"A secondary sale is a PE-to-PE exit."},
+{q:"If EV is €100m and net debt is €30m, equity value is:",o:["€130m","€100m","€70m","€30m"],a:2,e:"Equity value = EV − net debt = 100 − 30 = €70m, before any additional debt-like items."},
+{q:"Cash cover is calculated as:",o:["Net debt / EBITDA","EBITDA / net interest","Cash flow available for debt service / (cash interest + debt repayments)","EV / EBITDA"],a:2,e:"Cash cover tests the cash available to meet cash interest and scheduled principal repayments."},
+{q:"Which is the correct order in the illustrative management equity waterfall?",o:["Ordinary equity, FRI, debt","Debt, FRI, ordinary equity","FRI, debt, ordinary equity","Sweet equity, debt, FRI"],a:1,e:"Debt is repaid first, then the FRI claim, then ordinary equity (institutional ordinary and sweet equity pari passu in the example)."},
+{q:"A key objective of commercial DD is to:",o:["Confirm market size, customers, competitors and growth assumptions","Calculate payroll tax only","Set the bank's coupon","Determine the GP's carry"],a:0,e:"Commercial DD tests the market, competitive position, customers and the credibility of the business plan."},
+{q:"A fund's investment period is typically followed by:",o:["Fundraising only","Divestment / harvesting period","A second initial closing","Immediate liquidation of all assets"],a:1,e:"The slides illustrate fundraising, investment, then divestment, with portfolio management and reporting continuing."},
+{q:"A 4.0x MOIC over 5 years implies an annualised IRR closest to:",o:["20%","25%","32%","40%"],a:2,e:"IRR = 4^(1/5) − 1 ≈ 31.95%."},
+{q:"Which is a common attractive LBO target trait?",o:["Highly volatile cash flows and heavy capex","Strong, stable cash generation and manageable leverage","No potential exit buyers","Declining market with no turnaround opportunity"],a:1,e:"Stable cash flow and cash conversion support debt service and deleveraging."},
+{q:"What does a covenant headroom provide?",o:["A buffer before a financial covenant is breached","A guaranteed equity return","An increase in enterprise value","A waiver of interest payments"],a:0,e:"Headroom is the permitted buffer between current performance and the covenant threshold."}
+];
+let qi=0,answered=false,correct=0,attempts=0;
+function switchTab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='formulas')renderFormulas();if(id==='plan')renderPlan();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+
+let warmRemaining=30*60,warmInterval=null;
+function paintWarmTimer(){let m=Math.floor(warmRemaining/60),sec=warmRemaining%60;document.getElementById('warmTimer').textContent=`${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;document.getElementById('warmBar').style.width=`${(1-warmRemaining/(30*60))*100}%`;if(warmRemaining===0){clearInterval(warmInterval);warmInterval=null;document.getElementById('warmBtn').textContent='Finished';}}
+function toggleWarmTimer(){let b=document.getElementById('warmBtn');if(warmInterval){clearInterval(warmInterval);warmInterval=null;b.textContent='Resume';return;}if(warmRemaining===0){warmRemaining=30*60;paintWarmTimer();}b.textContent='Pause';warmInterval=setInterval(()=>{warmRemaining=Math.max(0,warmRemaining-1);paintWarmTimer();if(warmRemaining===0){clearInterval(warmInterval);warmInterval=null;b.textContent='Finished';}},1000);}
+function switchPracticeDay(id){document.querySelectorAll('.day-plan-panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.day-tabs button').forEach(b=>{let active=b.dataset.day===id;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});}
+document.querySelectorAll('.day-tabs button').forEach(b=>b.addEventListener('click',()=>switchPracticeDay(b.dataset.day)));
+function renderCard(){let c=cards[cardPos];document.getElementById('cardIndex').textContent=`Card ${cardPos+1} of ${cards.length}`;document.getElementById('cardCategory').textContent=c[2];document.getElementById('face').textContent=flipped?'Answer':'Question';document.getElementById('cardText').textContent=flipped?c[1]:c[0];updateStats()}
+function flipCard(){flipped=!flipped;renderCard()}function nextCard(){cardPos=(cardPos+1)%cards.length;flipped=false;renderCard()}function prevCard(){cardPos=(cardPos-1+cards.length)%cards.length;flipped=false;renderCard()}
+function rateCard(v){known[cardPos]=v;localStorage.setItem('peKnown',JSON.stringify(known));nextCard()}
+function renderQuiz(){let q=questions[qi];answered=false;document.getElementById('quizCount').textContent=`Question ${qi+1} of ${questions.length}`;document.getElementById('qText').textContent=q.q;document.getElementById('qFeedback').style.display='none';document.getElementById('nextQ').disabled=true;document.getElementById('nextQ').textContent=qi===questions.length-1?'Finish quiz':'Next question →';document.getElementById('qOptions').innerHTML=q.o.map((o,i)=>`<button class="option" onclick="answerQ(${i})"><b>${String.fromCharCode(65+i)}.</b><span>${o}</span></button>`).join('');document.getElementById('quizScore').textContent=`Score: ${correct} / ${attempts}`}
+function answerQ(i){if(answered)return;answered=true;let q=questions[qi],opts=[...document.querySelectorAll('.option')];opts.forEach((b,j)=>{if(j===q.a)b.classList.add('correct');else if(j===i)b.classList.add('wrong');b.disabled=true});if(i===q.a)correct++;attempts++;document.getElementById('quizScore').textContent=`Score: ${correct} / ${attempts}`;let f=document.getElementById('qFeedback');f.style.display='block';f.innerHTML=`<b>${i===q.a?'Correct.':'Not quite.'}</b> ${q.e}`;document.getElementById('nextQ').disabled=false;localStorage.setItem('peQuiz',JSON.stringify({correct,attempts}));updateStats()}
+function nextQuestion(){if(qi===questions.length-1){qi=0;renderQuiz();return}qi++;renderQuiz()}function resetQuiz(){qi=0;correct=0;attempts=0;localStorage.removeItem('peQuiz');renderQuiz();updateStats()}
+const formulas=[
+["EV = EBITDA × EV/EBITDA multiple","Valuation","Enterprise value on a cash-free, debt-free basis, using the selected EBITDA and multiple."],
+["Equity value = EV − net debt − net debt-like items","Valuation","Use the exact bridge specified in the question. Add cash if gross debt rather than net debt is provided."],
+["Net debt = financial debt − cash","Valuation","Check whether the question includes additional debt-like items."],
+["MOIC = equity proceeds / equity invested","Returns","Also called money multiple. It ignores timing of cash flows."],
+["IRR = (equity proceeds / equity invested)^(1 / years) − 1","Returns","Applies to one initial outflow and one final inflow. Multiple interim cash flows require a cash-flow IRR calculation."],
+["Entry equity = entry EV − entry net debt","Returns","The entry equity cheque at company level before any transaction fees or other adjustments."],
+["Exit equity = exit EV − exit net debt","Returns","The residual value available to equity after net debt is deducted."],
+["Leverage = net debt / EBITDA","Debt & covenants","A 4.0x leverage ratio means net debt is four times EBITDA."],
+["Cash cover = CF available for debt service / (cash interest + debt repayments)","Debt & covenants","The course slides describe cash cover as almost invariably set at 1:1."],
+["Interest cover = LTM EBITDA / net interest","Debt & covenants","Compare with the covenant definition in the loan agreement."],
+["Free cash flow (simplified) = cash flow from operations − capex","Cash flow","For an LBO model, build from operating projections, tax, changes in NWC, capex and financing assumptions as taught."],
+["FCF to debt paydown = cash available for debt service after cash interest and other required uses","Cash flow","Use the cash-flow definition and debt schedule given in the exercise; avoid double-counting interest or capex."],
+["Management FRI claim = initial FRI × (1 + annual return)^years","Fund economics","Illustrative compounding convention; use the stated rate and timing from the question."],
+["Sources total = Uses total","Valuation","Sources can include debt and equity; uses can include purchase consideration, refinancing and transaction fees."],
+["DPI = cumulative distributions / paid-in capital","Fund economics","Measures cash returned to investors relative to capital paid in; distinguish paid-in from committed capital."]
+];
+let showAll=true;
+function renderFormulas(){let term=(document.getElementById('formulaSearch').value||'').toLowerCase(),filter=document.getElementById('formulaFilter').value;let arr=formulas.filter(f=>(filter==='all'||f[1]===filter)&&f.join(' ').toLowerCase().includes(term));document.getElementById('formulaList').innerHTML=arr.map((f,i)=>`<div class="formula"><div class="row between"><b>${f[1]}</b><button class="secondary" onclick="this.parentElement.nextElementSibling.hidden=!this.parentElement.nextElementSibling.hidden">Explain</button></div><code>${f[0]}</code><div class="small" ${showAll?'':'hidden'}>${f[2]}</div></div>`).join('')||'<p class="muted">No matching formula.</p>'}
+function toggleAllFormulas(){showAll=!showAll;renderFormulas()}
+function calcEV(){let ev=+evEbitda.value*+evMultiple.value,eq=ev-(+netDebt.value)-(+debtLike.value);evResult.textContent=`EV €${ev.toFixed(2)}m`;evDetail.textContent=`Equity value = ${ev.toFixed(2)} − ${(+netDebt.value).toFixed(2)} − ${(+debtLike.value).toFixed(2)} = €${eq.toFixed(2)}m.`}
+function calcReturns(){let a=+equityIn.value,b=+equityOut.value,n=+holding.value;if(a<=0||b<0||n<=0){returnResult.textContent='Check inputs';return}let m=b/a,irr=Math.pow(m,1/n)-1;returnResult.textContent=`MOIC ${m.toFixed(2)}x`;returnDetail.textContent=`IRR = (${b} / ${a})^(1/${n}) − 1 = ${(irr*100).toFixed(2)}%. Assumes one entry and one exit cash flow.`}
+function calcCovenants(){let c=+cfads.value/(+cashInterest.value + +repayments.value),l=+netDebtCov.value/+ebitdaCov.value;covResult.textContent=`Cash cover ${c.toFixed(2)}x`;covDetail.textContent=`Leverage = net debt / EBITDA = ${netDebtCov.value} / ${ebitdaCov.value} = ${l.toFixed(2)}x.`}
+function calcBridge(){let e=+bridgeEBITDA.value,em=+bridgeEntry.value,x=+bridgeExitEBITDA.value,xm=+bridgeExit.value,d1=+bridgeDebtIn.value,d2=+bridgeDebtOut.value;let ev1=e*em,ev2=x*xm,eq1=ev1-d1,eq2=ev2-d2;let growth=(x-e)*em,multiple=x*(xm-em),delev=d1-d2;bridgeResult.textContent=`Exit equity: €${eq2.toFixed(1)}`;bridgeDetail.textContent=`Entry equity €${eq1.toFixed(1)}. EBITDA growth contribution €${growth.toFixed(1)} + multiple contribution €${multiple.toFixed(1)} + deleveraging €${delev.toFixed(1)} = total equity increase €${(eq2-eq1).toFixed(1)}. Exit equity = €${eq2.toFixed(1)}.`}
+// Day-plan exercises: answers are saved locally; MCQs are auto-marked, while written answers are self-assessed after revealing the marking guide.
+const dayExercises = {
+ day1:{
+  mcq:[
+   {q:'A fund invests €40m and receives €100m after five years, with no interim cash flows. What is the MOIC?',o:['1.5x','2.0x','2.5x','3.0x'],a:2,e:'MOIC = equity proceeds / equity invested = 100 / 40 = 2.5x.'},
+   {q:'A company has EBITDA of €12m and an EV/EBITDA multiple of 7.5x. What is EV?',o:['€19.5m','€90m','€84m','€7.5m'],a:1,e:'EV = EBITDA × multiple = 12 × 7.5 = €90m.'},
+   {q:'Entry EV is €90m and entry net debt is €25m. What is entry equity value?',o:['€115m','€90m','€65m','€25m'],a:2,e:'Equity value = EV − net debt = 90 − 25 = €65m.'},
+   {q:'Which factor directly increases equity value, all else equal?',o:['An increase in net debt','A decrease in EV','A decrease in net debt','A higher cash interest payment'],a:2,e:'Equity value = EV − net debt. Lower net debt increases the residual value for equity.'},
+   {q:'A 2.25x MOIC is achieved over three years. Which expression gives annualised IRR?',o:['2.25 / 3','2.25^(1/3) − 1','(1 + 2.25)^3','3 / 2.25'],a:1,e:'For one entry and one exit cash flow: IRR = MOIC^(1 / years) − 1.'}
+  ],
+  short:[
+   {q:'Calculate EV and equity value: EBITDA €14m, EV/EBITDA 8.0x, net debt €32m and debt-like items €3m.',guide:'EV = 14 × 8.0 = €112m. Equity value = 112 − 32 − 3 = €77m. State clearly whether the €3m item is deducted in the bridge.'},
+   {q:'A fund invests €30m and receives €72m after four years. Calculate MOIC and annualised IRR.',guide:'MOIC = 72 / 30 = 2.40x. IRR = (72 / 30)^(1/4) − 1 = approximately 24.5%.'},
+   {q:'Explain the three components of an LBO returns breakdown: EBITDA growth, multiple arbitrage and deleveraging.',guide:'EBITDA growth increases EV at the entry multiple; multiple arbitrage captures the change in valuation multiple applied to exit EBITDA; deleveraging increases equity value as net debt is repaid. Keep EV drivers separate from the net-debt/equity bridge.'}
+  ],
+  cases:[{q:'Four-year buyout. Entry EBITDA €12m, entry multiple 8.0x, entry net debt €50m. Exit EBITDA €18m, exit multiple 9.0x, exit net debt €35m. Calculate (1) entry EV and equity, (2) exit EV and equity, (3) MOIC and IRR, and (4) the EV bridge split into EBITDA growth and multiple arbitrage plus the net-debt reduction.',guide:'Entry EV = 12 × 8 = €96m; entry equity = 96 − 50 = €46m. Exit EV = 18 × 9 = €162m; exit equity = 162 − 35 = €127m. MOIC = 127 / 46 = 2.76x; four-year IRR ≈ 28.8%. EV bridge: EBITDA growth = (18 − 12) × 8 = €48m; multiple arbitrage = 18 × (9 − 8) = €18m; total EV increase = €66m. Net debt falls by €15m, adding €15m to the equity value bridge.'}]
+ },
+ day2:{
+  mcq:[
+   {q:'In a Sources & Uses table, which statement must hold?',o:['Sources exceed uses','Uses exceed sources','Total sources equal total uses','Debt must equal equity'],a:2,e:'The transaction must balance: total sources of funding equal total uses of funds.'},
+   {q:'Which instrument is generally subordinated to senior bank debt?',o:['Senior term loan','Mezzanine debt','Cash on balance sheet','Ordinary share capital'],a:1,e:'Mezzanine is typically junior/subordinated and may include an equity kicker.'},
+   {q:'What is PIK interest?',o:['Interest paid only in cash every month','Interest capitalised into the outstanding loan balance','A mandatory equity contribution','A debt covenant'],a:1,e:'Payment-in-kind interest accrues to the loan balance rather than being paid currently in cash.'},
+   {q:'A debt covenant is best described as:',o:['A restriction or test in the financing agreement','A valuation multiple','An exit route','A management bonus'],a:0,e:'Covenants impose financial tests or restrictions designed to protect lenders.'},
+   {q:'If a manager receives sweet equity, what does this generally mean?',o:['The manager receives debt ahead of lenders','The manager participates in equity upside subject to the agreed structure','The manager is guaranteed a fixed coupon','The manager owns the whole company'],a:1,e:'Sweet equity gives management an equity participation, often designed to align incentives with value creation.'}
+  ],
+  short:[
+   {q:'A transaction has EV €100m, refinancing of existing debt €20m and fees €3m. Identify the uses. If funded with €50m acquisition debt, what equity is required?',guide:'Uses: purchase of EV €100m + debt refinancing €20m + fees €3m = €123m. Sources must total €123m. With €50m debt, required equity = €73m.'},
+   {q:'Shareholders A and B each own 50%. A fund acquires 70% of the company; B rolls over and retains 30%. Explain what rollover means and identify the key information needed to calculate cash proceeds to each seller.',guide:'Rollover means B reinvests/retains part of the value in the post-transaction equity rather than taking all proceeds in cash. To calculate proceeds, establish transaction equity value (EV less net debt and other adjustments), the shares sold by each shareholder, and any rollover/reinvestment amount and transaction structure.'},
+   {q:'Define an equity kicker in mezzanine financing and explain why it may be included.',guide:'An equity kicker gives the mezzanine provider an additional equity-linked return (for example warrants or an equity participation) alongside debt interest. It can compensate for the subordinated risk and reduce the required cash coupon.'}
+  ],
+  cases:[{q:'A company is acquired for EV €80m. Existing debt of €10m is refinanced and transaction fees are €2m. Sources are €42m senior debt, €8m mezzanine debt and sponsor equity for the balance. Prepare the Sources & Uses table, calculate sponsor equity and calculate the debt/equity proportions of total funding.',guide:'Uses = EV 80 + refinancing 10 + fees 2 = €92m. Debt sources = 42 + 8 = €50m. Sponsor equity = 92 − 50 = €42m. Total funding €92m: senior debt 45.7%, mezzanine 8.7%, sponsor equity 45.7%. Debt total = 54.3%; equity = 45.7%.'}]
+ },
+ day3:{
+  mcq:[
+   {q:'Who are the investors in a typical PE fund?',o:['GPs','LPs','Portfolio company directors','Lenders'],a:1,e:'Limited Partners commit capital to the fund; the GP manages the fund.'},
+   {q:'What is dry powder?',o:['Capital available to be invested','Debt already repaid','Realised capital gains only','Management fees'],a:0,e:'Dry powder is capital available for new investments.'},
+   {q:'Which is a common PE exit route?',o:['Secondary sale to another PE fund','Capital call','Covenant reset','PIK accrual'],a:0,e:'A secondary sale is a sale of a portfolio company by one PE owner to another.'},
+   {q:'Equity proceeds divided by equity invested is:',o:['IRR','MOIC','EV/EBITDA','Leverage'],a:1,e:'MOIC (money multiple) is total equity proceeds divided by equity invested.'},
+   {q:'A 4.0x leverage ratio normally means:',o:['EBITDA / net debt = 4','Net debt / EBITDA = 4','EV / EBITDA = 4','Interest / EBITDA = 4'],a:1,e:'Leverage is commonly expressed as net debt divided by EBITDA.'},
+   {q:'Which item is a typical use of funds in an acquisition?',o:['Sponsor equity','Senior debt','Transaction fees','Mezzanine funding'],a:2,e:'Transaction fees are a use; debt and equity funding are sources.'},
+   {q:'Which statement about PIK interest is correct?',o:['It is always paid monthly in cash','It is capitalised into principal','It eliminates the debt','It is a type of ordinary share'],a:1,e:'PIK interest is accrued/capitalised and generally paid at maturity.'},
+   {q:'A financial covenant headroom is:',o:['The buffer before a covenant breach','The amount of equity sold','A premium on the exit multiple','The fund management fee'],a:0,e:'Headroom is the distance between current performance and the covenant threshold.'},
+   {q:'DPI compares distributions with:',o:['Committed capital','Paid-in capital','Enterprise value','EBITDA'],a:1,e:'DPI = cumulative distributions / paid-in capital.'},
+   {q:'If net debt falls while EV stays constant, equity value:',o:['Falls','Rises','Stays constant','Becomes zero'],a:1,e:'Equity value = EV − net debt, so a reduction in net debt increases equity value.'}
+  ],
+  short:[
+   {q:'Define LP and GP and explain their respective roles in a PE fund.',guide:'LPs are the fund investors who commit capital and generally have limited liability. The GP manages the fund, sources and executes investments, manages the portfolio and exits, and receives management fees and potentially carried interest.'},
+   {q:'Explain the difference between MOIC and IRR and give one limitation of each.',guide:'MOIC measures total money returned relative to money invested and ignores timing. IRR is the annualised discount rate that sets the NPV of cash flows to zero and reflects timing, but can be sensitive to timing/reinvestment assumptions and may not show absolute value created.'},
+   {q:'Calculate cash cover if CF available for debt service is €180m, cash interest €30m and scheduled repayments €90m.',guide:'Cash cover = CF available for debt service / (cash interest + repayments) = 180 / (30 + 90) = 1.50x.'},
+   {q:'Calculate leverage if net debt is €240m and EBITDA is €60m.',guide:'Leverage = net debt / EBITDA = 240 / 60 = 4.0x.'},
+   {q:'State three factors that make a company a potentially attractive LBO candidate.',guide:'Examples include stable and predictable cash flows, strong market position/defensible business, manageable capex and working-capital needs, scope for operational improvement, and capacity to service and repay debt.'},
+   {q:'Explain what a secondary sale is and give one potential advantage and one risk.',guide:'A secondary sale is an exit in which a PE owner sells its stake/company to another PE fund. It can provide an exit when strategic/IPO routes are less attractive; risks include buyer concentration, valuation pressure and the possibility that the next owner has a different value-creation plan.'}
+  ],
+  cases:[
+   {q:'LBO case: Entry EBITDA €20m, entry multiple 7.0x, entry net debt €60m. After five years, exit EBITDA is €28m, exit multiple 7.5x and exit net debt €35m. Calculate entry equity, exit equity, MOIC and five-year IRR. Show your workings.',guide:'Entry EV = 20 × 7 = €140m; entry equity = 140 − 60 = €80m. Exit EV = 28 × 7.5 = €210m; exit equity = 210 − 35 = €175m. MOIC = 175 / 80 = 2.1875x. IRR = (2.1875)^(1/5) − 1 ≈ 16.9%.'},
+   {q:'Deal-structure case: EV €120m; refinancing €15m; fees €5m. Funding: senior debt €55m, mezzanine €10m and management invests €5m as part of the equity. Calculate total uses, sponsor/institutional equity required in addition to management equity, total equity and total debt.',guide:'Total uses = 120 + 15 + 5 = €140m. Total debt = 55 + 10 = €65m. Total equity = 140 − 65 = €75m. Management contributes €5m, so remaining sponsor/institutional equity = €70m. Sources = 55 + 10 + 5 + 70 = €140m.'}
+  ]
+ }
+};
+// Additional exam-style question bank, based on Classes 1–5, the Excel support models and past-paper formats.
+// These are appended so existing answers and progress remain intact.
+dayExercises.day1.mcq.push(
+ {q:'A company has reported EBITDA of €16m, including a one-off gain of €2m. If no other adjustments apply, what is adjusted EBITDA?',o:['€18m','€16m','€14m','€2m'],a:2,e:'Remove the non-recurring gain: adjusted EBITDA = €16m − €2m = €14m.'},
+ {q:'EV is €150m, net debt is €35m, debt-like items are €8m and the NWC adjustment is +€3m. What is equity value?',o:['€104m','€110m','€120m','€196m'],a:1,e:'Equity value = EV − net debt − debt-like items + NWC adjustment = 150 − 35 − 8 + 3 = €110m.'},
+ {q:'Entry EV is €80m and exit EV is €100m. EBITDA increased from €10m to €12.5m. Which statement is correct?',o:['The multiple expanded from 8.0x to 8.0x','The multiple contracted from 8.0x to 7.0x','The multiple expanded from 8.0x to 10.0x','The multiple cannot be calculated'],a:0,e:'Entry multiple = 80/10 = 8.0x; exit multiple = 100/12.5 = 8.0x. The EV increase is explained by EBITDA growth, not multiple expansion.'},
+ {q:'A fund invests €50m and receives €100m after four years. Which is the closest annualised IRR?',o:['15.0%','18.9%','25.0%','50.0%'],a:1,e:'MOIC = 2.0x. IRR = 2^(1/4) − 1 ≈ 18.9%.'},
+ {q:'In a returns bridge, a reduction in net debt from €45m to €30m, with EV unchanged, has what effect on equity value?',o:['Reduces equity by €15m','Increases equity by €15m','Has no effect','Increases EV by €15m'],a:1,e:'Equity value = EV − net debt. A €15m reduction in net debt increases equity value by €15m, all else equal.'}
+);
+dayExercises.day1.short.push(
+ {q:'A business has EV of €240m, net debt of €55m, debt-like items of €12m and an NWC adjustment of −€4m. Calculate equity value and show the bridge.',guide:'Equity value = EV − net debt − debt-like items + NWC adjustment = 240 − 55 − 12 − 4 = €169m. A negative NWC adjustment reduces equity value.'},
+ {q:'Reported EBITDA is €25m and includes a one-off gain of €1.5m and a non-recurring cost of €0.5m. Calculate adjusted EBITDA, then EV at 8.0x.',guide:'Remove the non-recurring gain and add back the non-recurring cost: adjusted EBITDA = 25 − 1.5 + 0.5 = €24m. EV = 24 × 8.0 = €192m. State that the adjustments must be genuinely non-recurring and supported by diligence.'},
+ {q:'Entry EBITDA is €10m, entry multiple 8.0x and net debt €30m. At exit, EBITDA is €13m, the multiple is 7.5x and net debt is €18m. Calculate the entry and exit equity values and split the EV change between EBITDA growth and multiple arbitrage.',guide:'Entry EV = 10 × 8 = €80m; entry equity = 80 − 30 = €50m. Exit EV = 13 × 7.5 = €97.5m; exit equity = 97.5 − 18 = €79.5m. EBITDA growth contribution = (13 − 10) × 8 = +€24m. Multiple arbitrage = 13 × (7.5 − 8) = −€6.5m. Total EV change = +€17.5m. Net debt reduction adds €12m to equity value.'},
+ {q:'Using the leverage illustration from the Excel exercise, explain why debt can increase the return to equity when the asset return exceeds the cost of debt, and identify the downside if the asset value falls.',guide:'Debt reduces the equity cheque required. If the return generated by the asset exceeds the cost of debt, the residual return is earned on a smaller equity base and equity returns can be amplified. If asset value/cash flow falls, debt and interest still have to be serviced; losses are concentrated in the smaller equity cushion and financial-distress risk rises.'}
+);
+dayExercises.day1.cases.push(
+ {q:'Four-year investment. Entry EBITDA is €15m, entry EV/EBITDA is 7.0x and entry net debt is €40m. Exit EBITDA is €19m, exit multiple is 7.5x and exit net debt is €25m. Calculate entry EV and equity, exit EV and equity, MOIC and IRR. Then split the EV increase into EBITDA growth and multiple arbitrage.',guide:'Entry EV = 15 × 7.0 = €105m; entry equity = 105 − 40 = €65m. Exit EV = 19 × 7.5 = €142.5m; exit equity = 142.5 − 25 = €117.5m. MOIC = 117.5/65 = 1.81x. Four-year IRR = 1.8077^(1/4) − 1 ≈ 16.0%. EBITDA growth contribution = (19 − 15) × 7.0 = +€28m. Multiple arbitrage = 19 × (7.5 − 7.0) = +€9.5m. Total EV increase = €37.5m; net debt reduction adds €15m to equity.'},
+ {q:'A company is acquired for €1,000. It is financed with €500 debt at 5% annual cash interest and €500 equity. One year later it is sold for €1,150 and the €500 principal is repaid. Calculate the equity proceeds and equity return. Compare this with an all-equity acquisition at the same entry and exit values.',guide:'Levered case: interest = 5% × 500 = €25. Exit equity proceeds = 1,150 − 500 debt − 25 interest = €625. Equity return = 625/500 − 1 = 25%. All-equity case: equity rises from €1,000 to €1,150, a 15% return. Leverage increases the equity return here because the 15% asset return exceeds the 5% debt cost; it would also amplify downside risk.'}
+);
+dayExercises.day2.mcq.push(
+ {q:'A transaction has total uses of €180m and total debt sources of €105m. What is total equity required?',o:['€75m','€105m','€180m','€285m'],a:0,e:'Total equity is the balancing source: 180 − 105 = €75m.'},
+ {q:'Which description best fits a Fixed Return Instrument (FRI) in the course structure?',o:['Ordinary equity with no priority','An instrument accruing a fixed return and ranking ahead of ordinary equity','A bank covenant','A fee paid to the adviser'],a:1,e:'The FRI (for example, preferred shares or a shareholder loan) accrues a prior return and is paid before ordinary equity in the illustrative waterfall.'},
+ {q:'A €20m PIK instrument accrues 8% annually for two years, with no repayments. What is the closing balance?',o:['€21.6m','€23.33m','€24.0m','€28.0m'],a:1,e:'Compound PIK balance = 20 × 1.08² = €23.328m, approximately €23.33m.'},
+ {q:'Which financing instrument is most likely to include an equity kicker?',o:['Senior amortising term loan','Mezzanine debt','Cash balance','Trade creditor'],a:1,e:'Mezzanine debt may combine a cash/PIK coupon with an equity kicker to compensate for subordinated risk.'},
+ {q:'In the Sources & Uses table, transaction fees are normally classified as:',o:['A source of funds','A use of funds','A reduction in EBITDA','A debt covenant'],a:1,e:'Fees are paid as part of completing the transaction and therefore appear in Uses.'}
+);
+dayExercises.day2.short.push(
+ {q:'A transaction has EV €200m, refinancing of existing debt €20m and fees of €4m. It is funded by Term Loan A €30m, Term Loan B €40m, Term Loan C €20m and mezzanine €14m. Calculate total uses, total debt and total equity required.',guide:'Total uses = 200 + 20 + 4 = €224m. Total debt = 30 + 40 + 20 + 14 = €104m. Total equity = 224 − 104 = €120m. Sources and uses both equal €224m.'},
+ {q:'A €25m loan accrues 10% PIK interest annually for three years, with no repayments. Calculate the balance at maturity and explain the cash-flow implication during the holding period.',guide:'Maturity balance = 25 × 1.10³ = €33.275m. No cash interest is paid during the period under the stated assumption, preserving current cash flow, but the debt balance grows and the larger amount must be repaid/refinanced at maturity or exit.'},
+ {q:'Explain the difference between senior debt, mezzanine debt and ordinary equity in terms of priority, risk and expected return.',guide:'Senior debt has the highest priority among these instruments, generally lower risk/cost and contractual interest/repayment terms. Mezzanine is subordinated to senior debt, carries higher risk and usually a higher return, sometimes including PIK and an equity kicker. Ordinary equity is residual and paid after debt and priority equity claims; it bears the greatest downside risk but participates in upside.'},
+ {q:'Management invests €6m and receives 20% of the ordinary equity. Calculate the total ordinary equity requirement and the institutional ordinary equity contribution. Explain the incentive logic.',guide:'If €6m represents 20% of ordinary equity, total ordinary equity = 6/20% = €30m. Institutional ordinary equity = 80% × 30 = €24m. Sweet equity aligns management with investors by giving management meaningful participation in equity upside, while the actual economics depend on the agreed entry price and waterfall.'}
+);
+dayExercises.day2.cases.push(
+ {q:'Prepare a Sources & Uses analysis. A company is acquired at EV €200m. Existing debt of €20m is refinanced and fees are €4m. Sources include Term Loan A €30m, Term Loan B €40m, Term Loan C €20m and mezzanine €14m. The equity is split between FRI and ordinary equity; ordinary equity is €30m, of which management invests €6m for 20%. Calculate total uses, total debt, total equity, FRI, institutional ordinary equity and sweet equity. Check that the table balances.',guide:'Uses = EV 200 + refinancing 20 + fees 4 = €224m. Debt = 30 + 40 + 20 + 14 = €104m. Total equity = 224 − 104 = €120m. FRI = 120 − 30 ordinary equity = €90m. Sweet equity = €6m (20% of ordinary equity); institutional ordinary equity = €24m. Check: sources 104 debt + 90 FRI + 24 institutional ords + 6 sweet equity = €224m, equal to uses.'},
+ {q:'A buyout has €50m of ordinary equity at entry. The ordinary equity is split 80% institutional and 20% management sweet equity. The company exits with €150m EV and €35m net debt. A separate FRI of €30m accrues at 8% compounded annually for four years. Calculate the FRI repayment, residual ordinary equity, management proceeds and institutional ordinary proceeds. Assume the FRI is paid before ordinary equity and sweet equity receives 20% of the residual ordinary equity.',guide:'Exit equity before FRI = 150 − 35 = €115m. FRI repayment = 30 × 1.08⁴ = €40.815m. Residual ordinary equity = 115 − 40.815 = €74.185m. Management sweet equity = 20% × 74.185 = €14.837m. Institutional ordinary proceeds = 80% × 74.185 = €59.348m. The total exit proceeds reconcile: 40.815 + 14.837 + 59.348 = €115m.'}
+);
+dayExercises.day3.mcq.push(
+ {q:'Which statement best describes the purpose of commercial due diligence?',o:['To test market attractiveness, customers, competitors and the business plan','To calculate only the tax liability','To negotiate the lender’s interest rate','To determine the GP’s carried interest'],a:0,e:'Commercial DD tests the market, competitive position, customer dynamics and whether the business plan assumptions are credible.'}, {q:'Which is an example of a top-line value-creation lever?',o:['Procurement savings','Overhead reduction','Geographic expansion','Working-capital optimisation'],a:2,e:'Geographic expansion is a top-line growth lever. Procurement, overhead and working-capital optimisation are cost/cash or operational levers.'},
+ {q:'Which exit route involves selling a portfolio company to another PE fund?',o:['IPO','Trade / strategic sale','Secondary sale','Dividend recapitalisation'],a:2,e:'A secondary sale is a PE-to-PE transaction.'},
+ {q:'In an LBO model, which sequence best reflects the modelling steps in the class material?',o:['Exit value, then fundraising, then investment approval','Financial projections, exit value, cash flows, exit waterfall, compare returns with target','Calculate carry, then ignore debt and cash flow','Start with the exit multiple only'],a:1,e:'The model sequence in the slides is: build projections, estimate exit value, calculate cash flows, calculate exit waterfall and compare returns with target.'}
+);
+dayExercises.day3.short.push(
+ {q:'Identify four due-diligence workstreams and give one key question each should answer before an investment is approved.',guide:'Examples: commercial DD—are market growth, customer retention and competitive position credible? Financial DD—are historical earnings, working capital and cash conversion reliable? Tax DD—are there tax exposures or structuring issues? Legal DD—are there material litigation, contract, ownership or regulatory risks? Operational/technical DD may also test capacity, systems, quality and capex requirements.'},
+ {q:'Distinguish between top-line, bottom-line and financial-structure value-creation levers. Give two examples of each.',guide:'Top-line: pricing, sales-force effectiveness, geographic expansion, product innovation or add-on acquisitions. Bottom-line: procurement, overhead reduction, logistics and production efficiencies. Financial structure: working-capital optimisation, capex optimisation, surplus cash policies, debt paydown or refinancing.'},
+ {q:'An LBO model produces a 1.8x MOIC but a 12% IRR over five years. Explain why the two measures differ and name two assumptions you would stress-test before recommending the deal.',guide:'MOIC measures total proceeds divided by invested equity and ignores timing; IRR annualises the timing of cash flows. A 1.8x return over five years annualises to a much lower percentage than the same multiple over a shorter period. Stress-test exit EBITDA/multiple, revenue and margin growth, cash conversion, capex/NWC, interest rates, debt amortisation and downside covenant headroom.'}
+);
+dayExercises.day3.cases.push(
+ {q:'Investment Committee case: A target operates in a growing market, but its three largest customers represent 55% of revenue. EBITDA has increased partly because of a one-off supplier rebate, maintenance capex has been below historical levels, and management forecasts 15% annual growth. Identify (1) four priority DD questions/workstreams, (2) three potential value-creation levers and (3) two exit routes with key risks. Do not assume the forecasts are correct.',guide:'A strong answer should be conditional and evidence-led. DD: commercial—customer concentration, retention and pipeline; financial—normalise the supplier rebate and test EBITDA/cash conversion; operational—validate maintenance capex and capacity; management—test the credibility and resourcing of the 15% growth plan. Value levers may include pricing/sales-force effectiveness, procurement/overhead improvements and geographic expansion/add-on acquisitions. Exit routes: strategic sale (buyer fit and synergies) or secondary sale (credible next-owner rationale); IPO only if scale and market conditions support it. Identify customer loss, normalised EBITDA and capex needs as material risks.'},
+ {q:'Simplified LBO exit waterfall. Entry EV is €120m and entry net debt is €45m. At exit, EBITDA is €20m and the exit multiple is 7.0x; exit net debt is €25m. The FRI invested at entry is €20m and compounds at 10% for five years. The remaining entry ordinary equity is €55m, split 80% institutional and 20% management sweet equity. Calculate exit EV, exit equity before FRI, FRI repayment, residual ordinary equity, management proceeds and institutional ordinary proceeds. Assume no other claims or fees.',guide:'Exit EV = 20 × 7.0 = €140m. Exit equity before FRI = 140 − 25 = €115m. FRI repayment = 20 × 1.10⁵ = €32.210m. Residual ordinary equity = 115 − 32.210 = €82.790m. Management proceeds = 20% × 82.790 = €16.558m. Institutional ordinary proceeds = 80% × 82.790 = €66.232m. Reconciliation: 32.210 + 16.558 + 66.232 = €115m.'}
+);
+
+
+// Additional pure-theory MCQs: conceptual recall and understanding, not numerical calculations.
+dayExercises.day1.mcq.push(
+ {q:'In a typical private equity limited partnership, which statement best describes the LP?',o:['The party responsible for day-to-day portfolio-company management','The investor that commits capital to the fund','The lender that provides acquisition debt','The executive team of the portfolio company'],a:1,e:'Limited Partners commit capital to the fund. The GP manages the fund and its investments.'},
+ {q:'Which sequence best describes the broad private equity fund lifecycle?',o:['Exit, fundraising, investment, portfolio management','Fundraising, investment, portfolio management/value creation, harvesting/exits','Investment, IPO, fundraising, due diligence','Portfolio management, fundraising, capital call, investment committee'],a:1,e:'The typical lifecycle moves from fundraising to investing, managing and creating value in portfolio companies, and finally realising investments through exits.'},
+ {q:'What is the primary role of the General Partner (GP)?',o:['To provide all the fund capital as a passive investor','To manage the fund, make investment decisions and oversee portfolio investments','To guarantee returns to Limited Partners','To act as the portfolio company’s external auditor'],a:1,e:'The GP manages the fund, sources and executes investments, monitors portfolio companies and manages exits.'},
+ {q:'Which description best distinguishes a buyout strategy from venture capital?',o:['Buyouts generally involve acquiring established businesses, often using debt; venture capital typically backs earlier-stage companies','Buyouts invest only in listed companies; venture capital invests only in bonds','Buyouts do not involve ownership; venture capital always acquires 100%','There is no meaningful difference in company maturity or financing'],a:0,e:'Buyouts typically target established businesses and often use acquisition leverage. Venture capital generally finances earlier-stage, higher-growth businesses.'},
+ {q:'What is the main purpose of due diligence before completing an acquisition?',o:['To guarantee that the investment will achieve its target IRR','To validate key information and assumptions, identify risks and inform the investment decision and transaction terms','To replace the need for a financing agreement','To determine the portfolio company’s future share price'],a:1,e:'Due diligence tests the target’s financial, commercial, operational and other relevant characteristics, helping the investor validate assumptions and understand risks before completion.'},
+ {q:'Which statement best describes the purpose of an Investment Committee (IC) in a PE fund?',o:['It manages the daily operations of every portfolio company','It reviews investment opportunities and makes or approves investment decisions under the fund’s governance process','It replaces the fund’s Limited Partners','It negotiates every customer contract of the target'],a:1,e:'The IC is part of the fund’s investment governance. It evaluates opportunities and decides whether an investment should proceed.'}
+);
+dayExercises.day2.mcq.push(
+ {q:'Why is senior debt generally priced more cheaply than mezzanine debt?',o:['Senior debt has a lower repayment priority','Senior debt typically has greater priority in the capital structure and therefore lower credit risk','Senior debt is always unsecured','Mezzanine debt is guaranteed by the sponsor'],a:1,e:'Senior debt ranks ahead of subordinated instruments in repayment and generally benefits from stronger lender protections, so it usually carries a lower cost.'},
+ {q:'What is the defining feature of a preferred share or fixed-return instrument compared with ordinary equity?',o:['It always carries voting control of the company','It has a contractual or preferential economic entitlement ahead of ordinary equity, subject to its terms','It is legally identical to senior bank debt','It can never participate in an exit waterfall'],a:1,e:'Preferred shares and fixed-return instruments generally have preferential economic rights, such as a preferred return or priority in distributions, according to their terms.'},
+ {q:'Why might a PE sponsor include a management incentive package in a transaction?',o:['To remove management from the ownership structure','To align management’s financial incentives with the performance and value creation of the business','To guarantee managers a fixed return regardless of performance','To replace the need for board oversight'],a:1,e:'Management equity or incentive arrangements can align managers with investors by giving them meaningful participation in the company’s equity upside.'},
+ {q:'Which statement best describes the purpose of financial covenants?',o:['They set out financial tests or restrictions intended to protect lenders and provide early warning of credit deterioration','They determine the company’s exit multiple','They guarantee that the borrower cannot default','They specify the GP’s carried interest'],a:0,e:'Financial covenants impose agreed financial tests or restrictions. They help lenders monitor borrower performance and may trigger remedies if breached.'},
+ {q:'What is the economic purpose of a dividend recapitalisation?',o:['To sell the company to a strategic buyer','To raise additional debt and distribute proceeds to shareholders without selling the company','To convert all debt into ordinary equity automatically','To repay shareholders using only operating profit with no financing'],a:1,e:'A dividend recapitalisation raises debt financing and uses the proceeds to pay a dividend to shareholders while the sponsor retains its investment.'},
+ {q:'Why does a lender focus on a borrower’s cash flow when assessing an acquisition financing?',o:['Cash flow indicates the company’s ability to service interest and repay debt','Cash flow determines the company’s legal ownership','Cash flow guarantees an increase in the exit multiple','Cash flow is unrelated to debt capacity'],a:0,e:'Debt service ultimately requires cash. Lenders assess cash generation, liquidity and resilience to judge whether interest and scheduled repayments can be met.'}
+);
+dayExercises.day3.mcq.push(
+ {q:'What is the central purpose of an LBO model?',o:['To calculate only the company’s historical market share','To assess acquisition financing, projected cash flows, debt repayment and potential equity returns under specified assumptions','To determine the GP’s annual management fee only','To forecast the share price of a listed competitor'],a:1,e:'An LBO model brings together operating projections, financing, cash flow, debt repayment, exit assumptions and investor returns to assess a leveraged acquisition.'},
+ {q:'Why is cash flow generation particularly important in a leveraged buyout?',o:['It can support interest payments and debt repayment, increasing the equity value remaining for shareholders','It automatically increases the entry multiple','It removes all business and financing risk','It guarantees an IPO exit'],a:0,e:'Cash generated by the business can fund interest and reduce debt. Lower net debt, all else equal, increases the equity value at exit.'},
+ {q:'Which statement best describes active ownership in private equity?',o:['The investor remains entirely passive until exit','The investor monitors performance and works with the board and management to implement the agreed strategy and improve the business','The investor replaces all employees immediately after acquisition','The investor focuses exclusively on short-term accounting profit'],a:1,e:'Active ownership involves governance, monitoring, strategic support and execution of initiatives intended to improve portfolio-company performance and value.'},
+ {q:'Which of the following is an example of a bottom-line value-creation lever?',o:['Entering a new geographic market','Launching a new product category','Reducing procurement costs and improving operating efficiency','Increasing the number of potential acquirers'],a:2,e:'Bottom-line improvements focus on costs, margins and operating efficiency. Geographic expansion and new products are typically top-line growth levers.'},
+ {q:'Which statement best describes a secondary sale as an exit route?',o:['The company sells new shares to the public for the first time','A PE owner sells its portfolio company or stake to another PE investor','The company repays a bank loan early','The GP transfers its management fee to the LPs'],a:1,e:'A secondary sale is a PE-to-PE transaction in which one private equity investor sells its investment to another.'},
+ {q:'When evaluating an exit, why should a PE investor consider the likely buyer universe?',o:['Different buyers may have different strategic rationale, synergies, financing capacity and willingness to pay','The buyer universe determines the company’s historical EBITDA','It removes the need to assess market conditions','All buyer types always pay the same valuation multiple'],a:0,e:'Potential buyers may value the company differently depending on strategic fit, synergies, investment mandate, financing capacity and market conditions.'}
+);
+
+let dayActivityState=JSON.parse(localStorage.getItem('peDayActivityState')||'{}');
+function saveDayActivity(){localStorage.setItem('peDayActivityState',JSON.stringify(dayActivityState));}
+function activityState(day,key){if(!dayActivityState[day])dayActivityState[day]={};if(!dayActivityState[day][key])dayActivityState[day][key]={};return dayActivityState[day][key];}
+function renderDayActivities(){Object.keys(dayExercises).forEach(day=>{const host=document.getElementById(day+'activities');if(!host)return;const data=dayExercises[day],items=[...data.mcq.map((x,i)=>({type:'mcq',item:x,index:i})),...data.short.map((x,i)=>({type:'short',item:x,index:i})),...data.cases.map((x,i)=>({type:'case',item:x,index:i}))];let complete=items.filter(x=>activityState(day,x.type+x.index).done).length;let pct=Math.round(complete/items.length*100);let html=`<div class="row between"><div><div class="kicker">Interactive exercises</div><h3>Complete your questions here</h3></div><b>${complete}/${items.length} completed · ${pct}%</b></div><div class="activity-progress"><div class="progress"><i style="width:${pct}%"></i></div></div><p class="small">Write your answer in the box before revealing the marking guide. MCQs are marked automatically. Written questions count as complete only after you reveal the guide and self-assess.</p>`;
+ data.mcq.forEach((q,i)=>{const st=activityState(day,'mcq'+i);html+=`<div class="activity-card"><div class="activity-meta">Multiple choice ${i+1} of ${data.mcq.length}</div><h4>${q.q}</h4>${q.o.map((o,j)=>`<label class="activity-option"><input type="radio" name="${day}mcq${i}" value="${j}" ${st.choice==j?'checked':''} onchange="saveMCQChoice('${day}',${i},${j})"><span><b>${String.fromCharCode(65+j)}.</b> ${o}</span></label>`).join('')}<div class="activity-actions"><button class="primary" onclick="markDayMCQ('${day}',${i})">Check answer</button><span class="small" id="${day}mcq${i}status">${st.checked?(st.correct?'Correct':'Incorrect — review the explanation'):''}</span></div><div class="feedback" id="${day}mcq${i}feedback" ${st.checked?'':'hidden'}>${st.checked?`<b>${st.correct?'Correct.':'Not quite.'}</b> ${q.e}`:''}</div></div>`;});
+ [...data.short.map((x,i)=>({type:'short',item:x,index:i})),...data.cases.map((x,i)=>({type:'case',item:x,index:i}))].forEach(x=>{const key=x.type+x.index,st=activityState(day,key),label=x.type==='short'?'Short answer':'Case study';html+=`<div class="activity-card"><div class="activity-meta">${label} ${x.index+1} · ${x.type==='case'?'Long-form application':'Written / calculation'}</div><h4>${x.item.q}</h4><textarea placeholder="Write your answer and calculations here…" oninput="saveWrittenAnswer('${day}','${key}',this.value)">${(st.answer||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea><div class="activity-actions"><button class="secondary" onclick="toggleDayGuide('${day}','${key}')">${st.revealed?'Hide marking guide':'Reveal marking guide'}</button><button class="primary" onclick="completeWritten('${day}','${key}')" ${st.done?'disabled':''}>${st.done?'Completed ✓':'I have checked my answer'}</button></div><div class="feedback" id="${day}${key}guide" ${st.revealed?'':'hidden'}><b>Marking guide / expected approach:</b> ${x.item.guide}</div><p class="small">${st.done?'Marked complete. You can still edit your answer.':'Complete after comparing your work with the guide.'}</p></div>`;});
+ host.innerHTML=html+'</div>';});}
+function saveMCQChoice(day,i,j){activityState(day,'mcq'+i).choice=j;saveDayActivity();}
+function markDayMCQ(day,i){const st=activityState(day,'mcq'+i),q=dayExercises[day].mcq[i];if(st.choice===undefined){alert('Select an answer first.');return;}st.checked=true;st.correct=Number(st.choice)===q.a;st.done=true;saveDayActivity();renderDayActivities();renderAutomaticProgress();}
+function saveWrittenAnswer(day,key,value){activityState(day,key).answer=value;saveDayActivity();}
+function toggleDayGuide(day,key){const st=activityState(day,key);st.revealed=!st.revealed;saveDayActivity();renderDayActivities();}
+function completeWritten(day,key){const st=activityState(day,key);if(!st.revealed){alert('Reveal the marking guide and compare your answer before marking it complete.');return;}st.done=true;saveDayActivity();renderDayActivities();renderAutomaticProgress();}
+
+function renderPlan(){
+  logText.textContent=logs.length?`${logs.length} session(s) logged · ${logs.reduce((a,b)=>a+b.minutes,0)} minutes total`:'No study sessions logged yet.';
+  logHistory.innerHTML=logs.slice().reverse().map(x=>`<div class="checkrow"><span>✓</span><span>${x.date} · ${x.minutes} minutes · ${x.note}</span></div>`).join('');
+  updateStats();
+}
+function logStudy(){let mins=prompt('How many minutes did you study?','30');if(!mins||!Number.isFinite(+mins)||+mins<=0)return;let note=prompt('What did you work on?','Private Equity revision')||'Study session';logs.push({date:new Date().toLocaleDateString(),minutes:+mins,note});localStorage.setItem('peLogs',JSON.stringify(logs));renderPlan()}
+function clearProgress(){if(!confirm('Reset completed exercises, flashcard ratings, quiz score and study log?'))return;known={};logs=[];correct=0;attempts=0;localStorage.removeItem('peKnown');localStorage.removeItem('peLogs');localStorage.removeItem('peQuiz');localStorage.removeItem('peDayActivityState');dayActivityState={};renderPlan();renderDayActivities();renderCard();updateStats()}
+function updateStats(){
+  let kn=Object.values(known).filter(Boolean).length,mins=logs.reduce((a,b)=>a+b.minutes,0);
+  doneCount.textContent=String(logs.length);document.getElementById('known').textContent=String(mins);
+  accuracy.textContent=attempts?Math.round(correct/attempts*100)+'%':'—';
+  deckPct.textContent=Math.round(kn/cards.length*100)+'% known';deckBar.style.width=(kn/cards.length*100)+'%';
+  streak.textContent=logs.length?`${logs.length} sessions`:'Start today';
+  renderAutomaticProgress();
+}
+function renderAutomaticProgress(){
+  let total=0,completed=0;
+  Object.keys(dayExercises).forEach(day=>{
+    const data=dayExercises[day];
+    const items=[...data.mcq.map((_,i)=>'mcq'+i),...data.short.map((_,i)=>'short'+i),...data.cases.map((_,i)=>'case'+i)];
+    const done=items.filter(key=>activityState(day,key).done).length;
+    total+=items.length;completed+=done;
+    const pct=items.length?Math.round(done/items.length*100):0;
+    const pctEl=document.getElementById(day+'pct'),bar=document.getElementById(day+'bar');
+    if(pctEl)pctEl.textContent=pct+'%';if(bar)bar.style.width=pct+'%';
+  });
+  const pct=total?Math.round(completed/total*100):0;
+  document.getElementById('overallPct').textContent=pct+'%';
+  document.getElementById('overallBar').style.width=pct+'%';
+  document.getElementById('overallCount').textContent=`${completed} of ${total} interactive questions completed`;
+}
+let seconds=5400,interval=null;
+function paintTimer(){let m=Math.floor(seconds/60),s=seconds%60;timer.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;timerBar.style.width=(seconds/5400*100)+'%';if(seconds===0){clearInterval(interval);interval=null;timerBtn.textContent='Time is up'}}
+function toggleTimer(){if(interval){clearInterval(interval);interval=null;timerBtn.textContent='Resume timer'}else{if(seconds===0)seconds=5400;interval=setInterval(()=>{seconds--;paintTimer();if(seconds<=0){clearInterval(interval);interval=null}},1000);timerBtn.textContent='Pause timer'}}
+renderCard();renderQuiz();renderFormulas();renderPlan();renderDayActivities();renderAutomaticProgress();calcEV();calcReturns();calcCovenants();calcBridge();paintTimer();updateStats();
+</script></body></html>
